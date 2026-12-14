@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>QHCU Unified Ecosystem · Black Phoenix v4.2-HORIZON</title>
+<meta name="description" content="QHCU / Black Phoenix v4.2-HORIZON x SUPER-META7 x META Orchestration Hub Unified Monorepo with 168-node closed-system physics, append-only SQL ledger, and SHA-256 hash chain verification." />
+<meta property="og:title" content="QHCU Unified Ecosystem · Black Phoenix v4.2-HORIZON" />
+<meta property="og:description" content="QHCU / Black Phoenix v4.2-HORIZON x SUPER-META7 x META Orchestration Hub Unified Monorepo with 168-node closed-system physics, append-only SQL ledger, and SHA-256 hash chain verification." />
+<style>
+/* ============================================================================
+ * QHCU / BLACK PHOENIX · DESIGN SYSTEM & STYLES TEMPLATE (v4.2-HORIZON)
+ * Aesthetic: Event-Horizon Vortex + Mathematical Equation Field + Obsidian HUD
+ * ============================================================================ */
+:root {
+  --bg-abyss:         #030508;
+  --bg-deep-teal:     #071720;
+  --bg-vortex-cyan:   #0f3d4c;
+  --bg-vortex-ember:  #3a1914;
+  --bg-horizon-glow:  rgba(255, 224, 210, 0.16);
+
+  --grid-line:        rgba(145, 215, 235, 0.08);
+  --formula-ink:      rgba(210, 240, 250, 0.24);
+  --formula-glow:     rgba(110, 220, 245, 0.35);
+
+  --glass-bg:         rgba(7, 12, 19, 0.74);
+  --glass-bg-elev:    rgba(10, 17, 27, 0.86);
+  --glass-inset:      rgba(4, 7, 12, 0.64);
+  --glass-hi:         rgba(165, 225, 245, 0.045);
+  --glass-hover:      rgba(165, 225, 245, 0.12);
+  --glass-border:     rgba(145, 215, 235, 0.14);
+  --glass-border-hi:  rgba(255, 195, 160, 0.28);
+  --glass-blur:       blur(22px) saturate(155%);
+  --glass-shadow:     0 22px 54px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(210, 242, 255, 0.10);
+
+  --font-sans:        -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+  --font-mono:        "SF Mono", ui-monospace, Menlo, Consolas, "JetBrains Mono", monospace;
+  --text-1:           rgba(245, 250, 255, 0.96);
+  --text-2:           rgba(182, 206, 222, 0.82);
+  --text-3:           rgba(130, 158, 178, 0.60);
+
+  --c-horizon:        #fff1e6;
+  --c-ambient:        #38e2d2;
+  --c-node:           #63b3ff;
+  --c-ember:          #ff7b54;
+  --c-residue:        #f59e42;
+  --c-serenity:       #9ef7c8;
+  --c-overheat:       #ff922b;
+  --c-lock:           #ff4769;
+  --c-gold:           #ffd65a;
+  --c-wisdom:         #cbb6ff;
+
+  --radius-panel:     16px;
+  --radius-card:      10px;
+  --radius-btn:       8px;
+  --radius-pill:      999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(ellipse 54% 40% at 62% 38%, var(--bg-horizon-glow) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 45% 48%, rgba(255, 123, 84, 0.13) 0%, transparent 64%),
+    radial-gradient(circle at 38% 54%, var(--bg-vortex-cyan) 0%, var(--bg-deep-teal) 44%, var(--bg-abyss) 86%);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease;
+}
+
+body.phase-serenity { background-color: #051614; }
+body.phase-deadlock { background-color: #1c070d; }
+body.phase-collective { background-color: #0b0a1a; }
+
+.qhcu-horizon-field {
+  position: fixed; inset: -14%; pointer-events: none; z-index: 1;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 62px 62px;
+  transform: perspective(900px) rotateX(28deg) rotateZ(-14deg);
+  mask-image: radial-gradient(ellipse 74% 68% at 52% 50%, rgba(0,0,0,0.8) 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 52% 50%, rgba(0,0,0,0.8) 18%, transparent 82%);
+}
+
+.qhcu-horizon-field::after {
+  content: "M_total = M_ambient + ΣM_node + M_inFlight + M_residue = 10,000.0   |   ΔS_friction → 0   |   ∇·J_value = 0   |   H0_SOVEREIGN_ANCHOR";
+  position: absolute; bottom: 16%; left: 10%; right: 10%;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+  color: var(--formula-ink); text-shadow: 0 0 12px var(--formula-glow);
+  white-space: nowrap; overflow: hidden;
+}
+
+#simCanvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2;
+  cursor: grab; touch-action: none;
+}
+#simCanvas:active { cursor: grabbing; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* TOP BAR */
+.qhcu-topbar {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-pill);
+  padding: 5px 14px; z-index: 25; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  max-width: calc(100vw - 24px);
+}
+.qhcu-topbar__brand { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.qhcu-topbar__sep { width: 1px; height: 14px; background: var(--glass-border); }
+.qhcu-topbar__meta { font-size: 9.5px; color: var(--text-2); white-space: nowrap; }
+
+/* PANELS */
+.qhcu-panel {
+  position: fixed; top: 52px; max-height: calc(100vh - 126px); overflow-y: auto;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow); padding: 12px 13px; z-index: 20;
+  scrollbar-width: thin; scrollbar-color: rgba(145,215,235,0.22) transparent;
+  transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease;
+}
+.qhcu-panel::before {
+  content: ""; position: sticky; top: -12px; display: block; height: 1px;
+  margin: -12px -13px 10px;
+  background: linear-gradient(90deg, transparent 5%, var(--c-ambient) 38%, var(--c-ember) 68%, transparent 95%);
+  opacity: 0.55;
+}
+.qhcu-panel::-webkit-scrollbar { width: 4px; }
+.qhcu-panel::-webkit-scrollbar-thumb { background: rgba(145,215,235,0.22); border-radius: 99px; }
+
+.qhcu-panel--left { left: 14px; width: 312px; border-color: rgba(255,214,90,0.25); }
+.qhcu-panel--right { right: 14px; width: 332px; }
+.qhcu-panel.is-collapsed { opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.97); }
+
+.qhcu-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.qhcu-brand { display: flex; align-items: center; gap: 7px; }
+.qhcu-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ambient); box-shadow: 0 0 10px var(--c-ambient); flex-shrink: 0; }
+.qhcu-pulse-dot--gold { background: var(--c-gold); box-shadow: 0 0 10px var(--c-gold); }
+.qhcu-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.qhcu-pill {
+  font-size: 8.8px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: var(--radius-pill);
+  background: rgba(56,226,210,0.12); color: var(--c-ambient); border: 1px solid rgba(56,226,210,0.32);
+}
+.qhcu-pill--strained   { background: rgba(255,123,84,0.16); color: #ffb49a; border-color: rgba(255,123,84,0.38); }
+.qhcu-pill--serenity   { background: rgba(158,247,200,0.18); color: #c3fae8; border-color: rgba(158,247,200,0.48); }
+.qhcu-pill--collective { background: rgba(203,182,255,0.16); color: var(--c-wisdom); border-color: rgba(203,182,255,0.38); }
+.qhcu-pill--deadlock   { background: rgba(255,71,105,0.25); color: #ff9eb0; border-color: rgba(255,71,105,0.68); animation: pulseAlert 1s infinite; }
+
+@keyframes pulseAlert { 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+
+.qhcu-card {
+  background: var(--glass-hi); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card); padding: 8px 9px; margin-bottom: 8px;
+}
+.qhcu-card--serenity  { background: rgba(158,247,200,0.06); border-color: rgba(158,247,200,0.28); }
+.qhcu-card--resonance { background: rgba(203,182,255,0.07); border-color: rgba(203,182,255,0.30); }
+.qhcu-card--membrane  { background: rgba(255,71,105,0.06); border-color: rgba(255,71,105,0.26); }
+.qhcu-card--membrane.is-deadlock { background: rgba(255,71,105,0.18); border-color: rgba(255,71,105,0.65); box-shadow: 0 0 18px rgba(255,71,105,0.25); }
+.qhcu-card--horizon   { background: linear-gradient(135deg, rgba(56,226,210,0.07), rgba(255,123,84,0.07)); border-color: var(--glass-border-hi); }
+
+.qhcu-card__head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px;
+}
+.qhcu-eq { font-family: var(--font-mono); font-size: 7.8px; color: var(--text-3); }
+
+.qhcu-mass-bar {
+  width: 100%; height: 6px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.06); overflow: hidden; display: flex; margin-bottom: 6px;
+}
+.qhcu-mass-bar__ambient { background: linear-gradient(90deg, #1aa6b7, var(--c-ambient)); transition: width 0.2s linear; }
+.qhcu-mass-bar__nodes   { background: linear-gradient(90deg, #4d96ff, var(--c-node)); transition: width 0.2s linear; }
+.qhcu-mass-bar__residue { background: linear-gradient(90deg, var(--c-ember), var(--c-residue)); transition: width 0.2s linear; }
+
+.qhcu-meter-track { height: 5px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 3px; }
+.qhcu-meter-fill--eq { height: 100%; background: linear-gradient(90deg, var(--c-ambient), var(--c-serenity)); transition: width 0.2s; }
+.qhcu-meter-fill--fr { height: 100%; background: linear-gradient(90deg, var(--c-ember), var(--c-lock)); transition: width 0.2s; }
+
+.qhcu-grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 5px; }
+.qhcu-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+.qhcu-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; }
+
+.qhcu-stat {
+  background: var(--glass-inset); border: 1px solid rgba(145,215,235,0.07);
+  border-radius: 7px; padding: 4px 6px; font-size: 7.6px; color: var(--text-3);
+}
+.qhcu-stat b { display: block; font-size: 9.8px; font-weight: 600; color: var(--text-1); margin-top: 1px; }
+
+.qhcu-layer-pill {
+  appearance: none; border: 1px solid var(--glass-border); background: rgba(145,215,235,0.04);
+  color: var(--text-2); font-size: 8.2px; font-weight: 600; padding: 4px; border-radius: 7px;
+  cursor: pointer; transition: all 0.15s ease; text-align: center;
+}
+.qhcu-layer-pill:hover { background: var(--glass-hover); color: var(--text-1); }
+.qhcu-layer-pill.is-active { background: rgba(56,226,210,0.18); border-color: rgba(56,226,210,0.58); color: #d3f9f5; }
+
+.qhcu-btn {
+  appearance: none; border: 1px solid var(--glass-border); background: rgba(145,215,235,0.06);
+  color: var(--text-1); font-family: var(--font-sans); font-size: 8.8px; font-weight: 600;
+  padding: 6px 8px; border-radius: var(--radius-btn); cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.qhcu-btn:hover { background: var(--glass-hover); }
+.qhcu-btn:active { transform: scale(0.98); }
+.qhcu-btn--awaken    { border-color: rgba(56,226,210,0.40); background: rgba(56,226,210,0.12); color: #96f2d7; }
+.qhcu-btn--pulse     { border-color: rgba(255,214,90,0.42); background: rgba(255,214,90,0.13); color: #ffec99; }
+.qhcu-btn--stress    { border-color: rgba(255,123,84,0.48); background: rgba(255,123,84,0.16); color: #ffc2ad; }
+.qhcu-btn--forgive   { border-color: rgba(158,247,200,0.46); background: rgba(158,247,200,0.14); color: #c3fae8; width: 100%; }
+.qhcu-btn--resonance { border-color: rgba(203,182,255,0.50); background: rgba(203,182,255,0.16); color: #e5dbff; width: 100%; }
+.qhcu-btn--full { width: 100%; }
+
+/* LEDGER */
+.qhcu-ledger {
+  max-height: 175px; overflow-y: auto; background: var(--glass-inset);
+  border: 1px solid rgba(145,215,235,0.10); border-radius: var(--radius-card); padding: 6px 8px;
+}
+.qhcu-ledger__row { padding: 5px 0; border-bottom: 1px solid rgba(145,215,235,0.06); font-size: 8.4px; }
+.qhcu-ledger__row:last-child { border-bottom: none; }
+.qhcu-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 7.4px; font-weight: 700;
+  padding: 1px 5px; border-radius: 4px; background: rgba(255,214,90,0.16); color: #ffe066;
+}
+.qhcu-badge--membrane { background: rgba(255,71,105,0.22); color: #ff9eb0; }
+.qhcu-badge--overheat { background: rgba(255,123,84,0.24); color: #ffc2ad; }
+.qhcu-badge--forgive  { background: rgba(158,247,200,0.22); color: var(--c-serenity); }
+.qhcu-badge--fission  { background: rgba(56,226,210,0.22); color: #96f2d7; }
+.qhcu-badge--fusion   { background: rgba(203,182,255,0.24); color: #e5dbff; }
+.qhcu-badge--audit    { background: rgba(99,179,255,0.24); color: #a5d8ff; }
+
+/* BOTTOM DOCK */
+.qhcu-dock {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 5px;
+  padding: 6px 8px; background: var(--glass-bg-elev);
+  backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-pill);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.6); z-index: 25; max-width: calc(100vw - 20px);
+}
+.qhcu-dock__btn {
+  appearance: none; border: 1px solid transparent; background: rgba(145,215,235,0.05);
+  color: var(--text-1); font-size: 10px; font-weight: 500; padding: 5px 10px;
+  border-radius: var(--radius-pill); cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+}
+.qhcu-dock__btn:hover { background: var(--glass-hover); }
+.qhcu-dock__btn.is-active { background: rgba(56,226,210,0.18); border-color: rgba(56,226,210,0.48); color: #d3f9f5; }
+.qhcu-dock__btn.is-gold   { background: rgba(255,214,90,0.16); border-color: rgba(255,214,90,0.44); color: #ffe066; }
+.qhcu-dock__btn.is-violet { background: rgba(203,182,255,0.18); border-color: rgba(203,182,255,0.48); color: #e5dbff; }
+
+/* DUAL-NODE DIALECTIC MODAL (SOCRATES x THE BUDDHA) */
+.qhcu-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2,5,10,0.72); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; z-index: 40; padding: 16px;
+}
+.qhcu-modal-backdrop.is-open { display: flex; }
+.qhcu-modal {
+  width: 680px; max-width: 100%; max-height: 88vh; overflow-y: auto;
+  background: var(--glass-bg-elev); border: 1px solid var(--glass-border-hi);
+  border-radius: 18px; padding: 16px 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.78);
+}
+.qhcu-input {
+  width: 100%; background: var(--glass-inset); border: 1px solid var(--glass-border);
+  border-radius: 9px; color: var(--text-1); font-family: var(--font-sans); font-size: 11.5px;
+  padding: 8px 10px; outline: none; margin-bottom: 8px;
+}
+.qhcu-input:focus { border-color: var(--c-ambient); }
+.audit-box {
+  background: var(--glass-inset); border: 1px solid var(--glass-border); border-radius: 10px;
+  padding: 10px 12px; margin-top: 8px; font-size: 11px; line-height: 1.55;
+}
+.audit-box h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.audit-socrates h4 { color: var(--c-gold); }
+.audit-buddha h4   { color: var(--c-serenity); }
+.audit-synth h4    { color: var(--c-ambient); }
+
+/* TOAST */
+.qhcu-toast {
+  position: fixed; top: 54px; left: 50%; transform: translateX(-50%) translateY(-10px);
+  background: var(--glass-bg-elev); border: 1px solid rgba(56,226,210,0.45);
+  color: #d3f9f5; padding: 7px 14px; border-radius: var(--radius-pill);
+  font-size: 10.5px; font-weight: 600; z-index: 50; opacity: 0; pointer-events: none;
+  transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.qhcu-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 820px) {
+  .qhcu-panel--left  { width: calc(100vw - 24px); left: 12px; z-index: 30; }
+  .qhcu-panel--right { width: 270px; right: 10px; }
+  .qhcu-dock { border-radius: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="qhcu-horizon-field"></div>
+<canvas id="simCanvas"></canvas>
+
+<!-- TOP STATUS BAR -->
+<div class="qhcu-topbar">
+  <span class="qhcu-pulse-dot qhcu-pulse-dot--gold"></span>
+  <span class="qhcu-topbar__brand">QHCU · BLACK PHOENIX v4.2-HORIZON</span>
+  <span class="qhcu-topbar__sep"></span>
+  <span class="qhcu-topbar__meta mono" id="topSimTime">t = 0.0s</span>
+  <span class="qhcu-topbar__sep"></span>
+  <span class="qhcu-pill" id="topPhasePill">FLOW</span>
+</div>
+
+<!-- LEFT PANEL: H0 SOVEREIGNTY & APPEND-ONLY LEDGER -->
+<aside class="qhcu-panel qhcu-panel--left" id="panelLeft">
+  <div class="qhcu-header">
+    <div class="qhcu-brand">
+      <span class="qhcu-pulse-dot qhcu-pulse-dot--gold"></span>
+      <span class="qhcu-title">H0 Sovereign Console</span>
+    </div>
+    <span class="qhcu-eq mono" id="domainBadge">R2 · LAB</span>
+  </div>
+
+  <div class="qhcu-card qhcu-card--horizon">
+    <div class="qhcu-card__head">
+      <span>Closed-System Interventions</span>
+      <span class="qhcu-eq">BOUNDED</span>
+    </div>
+    <div class="qhcu-grid-2" style="margin-bottom:6px;">
+      <button class="qhcu-btn qhcu-btn--stress" id="btnStress">⚡ R2 Stress Surge</button>
+      <button class="qhcu-btn qhcu-btn--awaken" id="btnAwaken">✦ Force Awaken</button>
+      <button class="qhcu-btn qhcu-btn--pulse" id="btnH0Pulse">◉ H0 Pulse</button>
+      <button class="qhcu-btn" id="btnLesson">❖ Inject Lesson</button>
+    </div>
+    <button class="qhcu-btn qhcu-btn--forgive" id="btnForgive" style="margin-bottom:5px;">🌿 Radiate Forgiveness (อภัยทาน / อโหสิกรรม)</button>
+    <button class="qhcu-btn qhcu-btn--resonance" id="btnResonance">⚛ Fission–Fusion Resonance Pulse</button>
+  </div>
+
+  <div class="qhcu-card">
+    <div class="qhcu-card__head">
+      <span>Dual-Node &amp; Full-Stack DB Export</span>
+      <span class="qhcu-eq" id="dbStatusBadge">IDB: SYNC</span>
+    </div>
+    <button class="qhcu-btn qhcu-btn--full" id="btnOpenDialectic" style="margin-bottom:5px;border-color:rgba(255,214,90,0.42);color:#ffec99;">
+      ⚖ Socrates × The Buddha Audit Loop
+    </button>
+    <div class="qhcu-grid-3">
+      <button class="qhcu-btn" id="btnVerifyChain">✓ Verify SHA</button>
+      <button class="qhcu-btn" id="btnExportJSON">{ } JSON v4</button>
+      <button class="qhcu-btn" id="btnExportSQL">⛁ PG SQL</button>
+    </div>
+  </div>
+
+  <div class="qhcu-card" style="margin-bottom:0;">
+    <div class="qhcu-card__head">
+      <span>Append-Only SHA-256 Ledger</span>
+      <span class="qhcu-eq mono" id="ledgerCount">1 ENTRY</span>
+    </div>
+    <div class="qhcu-eq mono" id="headHashView" style="margin-bottom:6px;word-break:break-all;color:var(--c-ambient);">
+      HEAD: 0x486f70654370...
+    </div>
+    <div class="qhcu-ledger" id="ledgerList"></div>
+  </div>
+</aside>
+
+<!-- RIGHT PANEL: TELEMETRY, CONSERVATION & 7-LAYER MATRIX -->
+<aside class="qhcu-panel qhcu-panel--right" id="panelRight">
+  <div class="qhcu-header">
+    <div class="qhcu-brand">
+      <span class="qhcu-pulse-dot"></span>
+      <span class="qhcu-title">Closed-System Telemetry</span>
+    </div>
+    <span class="qhcu-eq mono" id="fpsView">60 FPS</span>
+  </div>
+
+  <!-- MASS CONSERVATION -->
+  <div class="qhcu-card">
+    <div class="qhcu-card__head">
+      <span>Mass Conservation Law</span>
+      <span class="qhcu-eq mono" id="massDeltaView">Δ 0.0000</span>
+    </div>
+    <div class="qhcu-mass-bar">
+      <div class="qhcu-mass-bar__ambient" id="barAmbient" style="width:30%;"></div>
+      <div class="qhcu-mass-bar__nodes" id="barNodes" style="width:65%;"></div>
+      <div class="qhcu-mass-bar__residue" id="barResidue" style="width:5%;"></div>
+    </div>
+    <div class="qhcu-grid-4">
+      <div class="qhcu-stat">Ambient<b class="mono" id="valAmbient">0</b></div>
+      <div class="qhcu-stat">Nodes<b class="mono" id="valNodes">0</b></div>
+      <div class="qhcu-stat">InFlight<b class="mono" id="valInFlight">0</b></div>
+      <div class="qhcu-stat">Residue<b class="mono" id="valResidue">0</b></div>
+    </div>
+  </div>
+
+  <!-- THERMAL FRICTION VS EQUANIMITY -->
+  <div class="qhcu-card qhcu-card--serenity">
+    <div class="qhcu-card__head">
+      <span style="color:var(--c-serenity);">Equanimity vs. Thermal Friction</span>
+      <span class="qhcu-eq mono" id="valAhosigam">อโหสิ: 0</span>
+    </div>
+    <div class="qhcu-grid-2" style="margin-bottom:5px;">
+      <div>
+        <div class="qhcu-eq" style="display:flex;justify-content:space-between;"><span>Equanimity</span><span id="pctEq">0%</span></div>
+        <div class="qhcu-meter-track"><div class="qhcu-meter-fill--eq" id="meterEq" style="width:50%;"></div></div>
+      </div>
+      <div>
+        <div class="qhcu-eq" style="display:flex;justify-content:space-between;"><span>Friction</span><span id="pctFr">0%</span></div>
+        <div class="qhcu-meter-track"><div class="qhcu-meter-fill--fr" id="meterFr" style="width:10%;"></div></div>
+      </div>
+    </div>
+    <div class="qhcu-grid-3">
+      <div class="qhcu-stat">Forgiving<b class="mono" id="valForgiving">0</b></div>
+      <div class="qhcu-stat">Overheat<b class="mono" id="valOverheat">0</b></div>
+      <div class="qhcu-stat">Vol.Return<b class="mono" id="valVolReturn">0</b></div>
+    </div>
+  </div>
+
+  <!-- DEFENSIVE MEMBRANE LOCK & FISSION-FUSION -->
+  <div class="qhcu-card qhcu-card--membrane" id="cardMembrane">
+    <div class="qhcu-card__head">
+      <span style="color:#ff9eb0;">Membrane Lock &amp; Fission–Fusion</span>
+      <span class="qhcu-eq mono" id="deadlockStatus">SAFE</span>
+    </div>
+    <div class="qhcu-grid-3">
+      <div class="qhcu-stat">Locked<b class="mono" id="valLocked">0 / 168</b></div>
+      <div class="qhcu-stat">Fissions<b class="mono" id="valFissions">0</b></div>
+      <div class="qhcu-stat">Fusions<b class="mono" id="valFusions">0 / 24</b></div>
+    </div>
+  </div>
+
+  <!-- 7 ARCHITECTURAL STRATA FILTER -->
+  <div class="qhcu-card" style="margin-bottom:0;">
+    <div class="qhcu-card__head">
+      <span>7 Architectural Strata (168 Nodes)</span>
+      <span class="qhcu-eq mono" id="activeLayerLabel">ALL</span>
+    </div>
+    <div class="qhcu-grid-4" id="layerGrid"></div>
+    <div class="qhcu-stat" style="margin-top:6px;">
+      Selected Node Inspector
+      <b class="mono" id="nodeInspector" style="font-size:8.6px;color:var(--c-ambient);">Click any node in 3D space</b>
+    </div>
+  </div>
+</aside>
+
+<!-- FLOATING BOTTOM DOCK -->
+<nav class="qhcu-dock">
+  <button class="qhcu-dock__btn is-gold" id="btnToggleLeft">H0 Panel</button>
+  <button class="qhcu-dock__btn is-active" id="btnPlayPause">⏸ Pause</button>
+  <button class="qhcu-dock__btn is-active" data-topo="UNIFIED">Unified 3D</button>
+  <button class="qhcu-dock__btn" data-topo="ISOLATED">Strata</button>
+  <button class="qhcu-dock__btn" data-topo="COLLECTIVE">Galaxy</button>
+  <button class="qhcu-dock__btn is-violet" data-topo="TREE">🌿 Branching Tree</button>
+  <button class="qhcu-dock__btn" id="btnAudio">♪ Audio Off</button>
+  <button class="qhcu-dock__btn" id="btnToggleRight">Telemetry</button>
+</nav>
+
+<!-- DUAL-NODE DIALECTIC AUDIT MODAL (SOCRATES x THE BUDDHA) -->
+<div class="qhcu-modal-backdrop" id="dialecticModal">
+  <div class="qhcu-modal">
+    <div class="qhcu-header">
+      <div class="qhcu-brand">
+        <span class="qhcu-pulse-dot qhcu-pulse-dot--gold"></span>
+        <span class="qhcu-title">Dual-Node Dialectic Audit · Socrates × The Buddha (v2.0)</span>
+      </div>
+      <button class="qhcu-btn" id="btnCloseDialectic">✕ Close</button>
+    </div>
+    <div class="qhcu-grid-3" style="margin-bottom:8px;">
+      <button class="qhcu-btn" data-preset="energy">⚡ กติกา "ซื้อสี่ คืนสอง"</button>
+      <button class="qhcu-btn" data-preset="ai">🤖 AI คัดกรองบุคลากร</button>
+      <button class="qhcu-btn" data-preset="live">◉ Live 168-Node State</button>
+    </div>
+    <textarea id="dialecticInput" class="qhcu-input" rows="2" placeholder="ใส่โจทย์นโยบาย กติกา หรือความขัดแย้งที่ต้องการให้โสเครติสและพระสัมมาสัมพุทธเจ้าตรวจสอบ..."></textarea>
+    <button class="qhcu-btn qhcu-btn--awaken qhcu-btn--full" id="btnRunDialectic">▶ รันวงจร Dual-Node Audit &amp; บันทึกลง SHA-256 Ledger</button>
+    <div id="dialecticOutput"></div>
+  </div>
+</div>
+
+<div class="qhcu-toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+ * QHCU / BLACK PHOENIX v4.2-HORIZON · FULL-STACK CLOSED-SYSTEM ENGINE
+ * - 168 Nodes · 7 Layers (L0-L6) · 14 Functional Units (U01-U14)
+ * - Exact Conservation Law: M_ambient + ΣM_node + M_inFlight + M_residue = 10,000.0
+ * - Defensive Membrane Lock + Hysteresis + Deadlock Detection
+ * - Thermal Friction vs. Equanimity (Forgiveness / Ahosigam / Voluntary Return)
+ * - Fission-Fusion Resonance + Adaptive Edge Conductance (Anti-Monopoly Decay)
+ * - 4 Smooth 3D Topology Modes: UNIFIED, ISOLATED, COLLECTIVE, BRANCHING TREE
+ * - Real SHA-256 Web Crypto Ledger + IndexedDB Persistence + JSON/PostgreSQL Export
+ * ============================================================================ */
+(() => {
+  'use strict';
+
+  const TOTAL_MASS = 10000.0;
+  const GENESIS_ANCHOR = '0x486f706543706c75535f496e6865726974536f7665726569676e';
+  const SCHEMA_VERSION = 'QHCU-BP-v4.0.0-SOVEREIGN-COGNITIVE';
+
+  const LAYERS = [
+    { code:'L0', key:'INTAKE_ORIGIN',           name:'Intake & Origin',      y:-165, r: 95, color:'#ffd65a' },
+    { code:'L1', key:'CONTINUITY_OBSERVER',     name:'Continuity Observer',  y:-110, r:148, color:'#63b3ff' },
+    { code:'L2', key:'COGNITION_DELIBERATION',  name:'Cognition & Synapses', y: -55, r:192, color:'#cbb6ff' },
+    { code:'L3', key:'GOVERNANCE_GATE',         name:'Governance Gate',      y:   0, r:222, color:'#ff7b54' },
+    { code:'L4', key:'EXECUTION_ADAPTATION',    name:'Execution & Soma',     y:  55, r:192, color:'#38e2d2' },
+    { code:'L5', key:'LEARNING_PHOENIX',        name:'Phoenix Learning',     y: 110, r:148, color:'#9ef7c8' },
+    { code:'L6', key:'STEWARDSHIP_ENVIRONMENT', name:'Stewardship & Biome',  y: 165, r:108, color:'#72efdd' }
+  ];
+
+  const UNITS = [
+    { id:'U01', layer:'L0', name:'Origin Core',         tier:'CORE' },
+    { id:'U02', layer:'L0', name:'Quantum Matrix',      tier:'QUANTUM' },
+    { id:'U03', layer:'L1', name:'Causal Observer',     tier:'COSMIC' },
+    { id:'U04', layer:'L1', name:'Continuity Ledger',   tier:'CORE' },
+    { id:'U05', layer:'L2', name:'Dialectic Engine',    tier:'CELLULAR' },
+    { id:'U06', layer:'L2', name:'Equanimity Field',    tier:'FIELD' },
+    { id:'U07', layer:'L3', name:'C-Limit Gate',        tier:'CORE' },
+    { id:'U08', layer:'L3', name:'Membrane Guard',      tier:'FIELD' },
+    { id:'U09', layer:'L4', name:'Value Transfer Bus',  tier:'ORGANISM' },
+    { id:'U10', layer:'L4', name:'Fission-Fusion Hub',  tier:'ORGANISM' },
+    { id:'U11', layer:'L5', name:'Phoenix Memory',      tier:'BIOME' },
+    { id:'U12', layer:'L5', name:'Collective Wisdom',   tier:'BIOME' },
+    { id:'U13', layer:'L6', name:'Decomposer Guild',    tier:'ECOSYSTEM' },
+    { id:'U14', layer:'L6', name:'Co-Viability Canopy', tier:'ECOSYSTEM' }
+  ];
+
+  const ROLES = ['COSMIC_SOURCE','ATMOSPHERE','PRODUCER','COGNITION','ORGANISM','CONSUMER','PREDATOR','DECOMPOSER'];
+
+  // ---------------- STATE ----------------
+  const state = {
+    running: true,
+    simTime: 0,
+    topoMode: 'UNIFIED', // UNIFIED | ISOLATED | COLLECTIVE | TREE
+    activeLayer: 'ALL',
+    selectedNodeId: null,
+    cyclePhase: 'FLOW',
+    ambientMass: 3000.0,
+    residueMass: 200.0,
+    inFlightEnergy: 0.0,
+    nodesEnergy: 6800.0,
+    conservationDelta: 0.0,
+    deadlockActive: false,
+    deadlockTimer: 0,
+    dissipatedInFlightTotal: 0,
+    ahosigamTotal: 0,
+    voluntaryReturnTotal: 0,
+    fissionsTotal: 0,
+    fusionsFormedTotal: 0,
+    fusionsDissolvedTotal: 0,
+    monopolyDecaysTotal: 0,
+    throttleEventsTotal: 0,
+    precessionAngle: 0,
+    torqueIntensity: 0.25,
+    nodes: [],
+    edges: [],
+    fusionEdges: [],
+    pulses: [],
+    ledger: [],
+    ledgerHeadHash: GENESIS_ANCHOR,
+    lessons: [],
+    collectiveWisdom: [],
+    lastAudit: null
+  };
+
+  // ---------------- CRYPTO SHA-256 + INDEXEDDB PERSISTENCE ----------------
+  async function sha256Hex(str) {
+    try {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return '0x' + Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+    } catch {
+      // Fallback deterministic 64-hex hash if crypto.subtle unavailable
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      const hex = ((h1 >>> 0).toString(16).padStart(8,'0') + (h2 >>> 0).toString(16).padStart(8,'0')).repeat(4);
+      return '0x' + hex.slice(0, 64);
+    }
+  }
+
+  let idb = null;
+  function initIndexedDB() {
+    try {
+      const req = indexedDB.open('QHCU_BlackPhoenix_AppendOnly', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('ledger')) {
+          db.createObjectStore('ledger', { keyPath: 'ledger_id' });
+        }
+      };
+      req.onsuccess = (e) => {
+        idb = e.target.result;
+        document.getElementById('dbStatusBadge').textContent = 'IDB: ONLINE';
+      };
+      req.onerror = () => { document.getElementById('dbStatusBadge').textContent = 'MEM ONLY'; };
+    } catch {
+      document.getElementById('dbStatusBadge').textContent = 'MEM ONLY';
+    }
+  }
+
+  function persistLedgerEntry(entry) {
+    if (!idb) return;
+    try {
+      const tx = idb.transaction('ledger', 'readwrite');
+      tx.objectStore('ledger').put(entry);
+    } catch {}
+  }
+
+  let ledgerQueue = Promise.resolve();
+  function appendLedger(eventType, targetId, summary, payload = {}) {
+    ledgerQueue = ledgerQueue.then(async () => {
+      const ledgerId = state.ledger.length + 1;
+      const isoTime = new Date().toISOString();
+      const prevHash = state.ledgerHeadHash;
+      const canonical = JSON.stringify({ ledgerId, eventType, targetId, simTime: +state.simTime.toFixed(3), isoTime, summary, prevHash });
+      const entryHash = await sha256Hex(canonical);
+      const entry = {
+        ledger_id: ledgerId,
+        event_type: eventType,
+        target_id: targetId,
+        sim_time_sec: +state.simTime.toFixed(3),
+        iso_time: isoTime,
+        summary,
+        payload,
+        prev_hash: prevHash,
+        entry_hash: entryHash
+      };
+      state.ledger.push(entry);
+      state.ledgerHeadHash = entryHash;
+      persistLedgerEntry(entry);
+      renderLedgerUI();
+    });
+  }
+
+  // ---------------- TOPOLOGY INITIALIZATION (168 NODES) ----------------
+  function computeTargetPositions(node, mode) {
+    const L = LAYERS[node.layerIdx];
+    const angle = (node.idxInLayer / 24) * Math.PI * 2 + node.layerIdx * 0.26;
+    if (mode === 'UNIFIED') {
+      const r = L.r + (node.idxInLayer % 2 === 0 ? 12 : -12);
+      return { x: Math.cos(angle) * r, y: L.y, z: Math.sin(angle) * r };
+    }
+    if (mode === 'ISOLATED') {
+      const r = L.r * 1.05;
+      return { x: Math.cos(angle) * r, y: (node.layerIdx - 3) * 66, z: Math.sin(angle) * r };
+    }
+    if (mode === 'COLLECTIVE') {
+      // Spiral galaxy swirl
+      const arm = node.idxInLayer % 4;
+      const t = (node.layerIdx * 24 + node.idxInLayer) / 168;
+      const spiralA = arm * (Math.PI / 2) + t * Math.PI * 3.8;
+      const radius = 38 + t * 250;
+      const yWave = Math.sin(t * Math.PI * 4 + arm) * 38;
+      return { x: Math.cos(spiralA) * radius, y: yWave, z: Math.sin(spiralA) * radius };
+    }
+    // BRANCHING TREE MODE (L0 radiant root trunk -> L6 luminous canopy)
+    const frac = node.layerIdx / 6; // 0 at bottom root, 1 at top canopy
+    const trunkY = -200 + frac * 390;
+    const branchGroup = Math.floor(node.idxInLayer / 4); // 6 major branches
+    const subIdx = node.idxInLayer % 4;
+    const baseTheta = (branchGroup / 6) * Math.PI * 2 + (subIdx - 1.5) * (0.14 + frac * 0.24);
+    const spread = Math.pow(frac, 1.25) * 235 + 14;
+    const domeDrop = frac > 0.72 ? (frac - 0.72) * 55 * Math.cos(subIdx) : 0;
+    return {
+      x: Math.cos(baseTheta) * spread,
+      y: trunkY - domeDrop,
+      z: Math.sin(baseTheta) * spread
+    };
+  }
+
+  function initSimulation() {
+    state.nodes = [];
+    state.edges = [];
+    state.fusionEdges = [];
+    const perNodeInit = 6800.0 / 168;
+
+    let idx = 0;
+    for (let li = 0; li < 7; li++) {
+      const L = LAYERS[li];
+      for (let j = 0; j < 24; j++) {
+        const unit = UNITS[li * 2 + (j < 12 ? 0 : 1)];
+        const role = ROLES[(li + j) % ROLES.length];
+        const node = {
+          index: idx,
+          id: `node-${L.code.toLowerCase()}-${String(j + 1).padStart(2, '0')}`,
+          label: `${L.code}·${unit.id}·#${j + 1}`,
+          layerIdx: li,
+          idxInLayer: j,
+          layerCode: L.code,
+          unitId: unit.id,
+          role,
+          isCore: j % 6 === 0,
+          color: L.color,
+          x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0,
+          energy: perNodeInit,
+          capacity: 80.0,
+          efficiency: 0.88,
+          coherence: 0.76 + (j % 5) * 0.04,
+          awareness: 0.55 + (li / 14),
+          intent: 'MAINTAIN',
+          visualState: 'STABLE',
+          isLocked: false,
+          lockedAt: null,
+          isSelfThrottled: false,
+          spiritualDisposition: 0.35 + ((j * 17 + li * 13) % 60) / 100,
+          equanimity: 0.58,
+          thermalFriction: 0.08,
+          isOverheated: false,
+          isForgiving: false,
+          voluntaryReturned: false,
+          avgReward: 0.2,
+          experienceCount: 0
+        };
+        const p = computeTargetPositions(node, state.topoMode);
+        node.x = node.tx = p.x; node.y = node.ty = p.y; node.z = node.tz = p.z;
+        state.nodes.push(node);
+        idx++;
+      }
+    }
+
+    // Create intra-layer ring edges + inter-layer vertical/branch edges
+    for (let li = 0; li < 7; li++) {
+      for (let j = 0; j < 24; j++) {
+        const a = li * 24 + j;
+        const b = li * 24 + ((j + 1) % 24);
+        state.edges.push({ from: a, to: b, flowRate: 0.5, conductance: 1.0, inFlight: 0, embargoed: false, isCoreEdge: j % 6 === 0 });
+        if (li < 6) {
+          const up = (li + 1) * 24 + j;
+          state.edges.push({ from: a, to: up, flowRate: 0.65, conductance: 1.05, inFlight: 0, embargoed: false, isCoreEdge: j % 4 === 0 });
+        }
+      }
+    }
+
+    state.ambientMass = 3000.0;
+    state.residueMass = 200.0;
+    enforceConservation();
+    appendLedger('SYSTEM_BOOT', 'SYSTEM', 'QHCU Black Phoenix v4.2-HORIZON initialized (168 nodes, M=10,000.0)', { nodes: 168 });
+  }
+
+  function setTopologyMode(mode) {
+    state.topoMode = mode;
+    for (const n of state.nodes) {
+      const p = computeTargetPositions(n, mode);
+      n.tx = p.x; n.ty = p.y; n.tz = p.z;
+    }
+    document.querySelectorAll('[data-topo]').forEach(b => b.classList.toggle('is-active', b.dataset.topo === mode));
+    showToast(`Topology → ${mode === 'TREE' ? 'Branching Tree (Root → Canopy)' : mode}`);
+  }
+
+  // ---------------- CLOSED-SYSTEM PHYSICS STEP ----------------
+  function enforceConservation() {
+    let sumNodes = 0, sumInFlight = 0;
+    for (const n of state.nodes) {
+      if (n.energy < 0) n.energy = 0;
+      sumNodes += n.energy;
+    }
+    for (const e of state.edges) sumInFlight += e.inFlight;
+    for (const f of state.fusionEdges) sumInFlight += f.inFlight;
+    if (state.ambientMass < 0) state.ambientMass = 0;
+    if (state.residueMass < 0) state.residueMass = 0;
+
+    const total = state.ambientMass + sumNodes + sumInFlight + state.residueMass;
+    const diff = TOTAL_MASS - total;
+    state.ambientMass = Math.max(0, state.ambientMass + diff);
+    state.nodesEnergy = sumNodes;
+    state.inFlightEnergy = sumInFlight;
+    state.conservationDelta = TOTAL_MASS - (state.ambientMass + sumNodes + sumInFlight + state.residueMass);
+  }
+
+  function stepPhysics(dt) {
+    state.simTime += dt;
+    state.precessionAngle = (state.precessionAngle + dt * (0.28 + state.torqueIntensity * 0.45)) % (Math.PI * 2);
+
+    const residueRatio = state.residueMass / TOTAL_MASS;
+    let lockedCount = 0, forgivingCount = 0, overheatCount = 0;
+    let sumEq = 0, sumFr = 0;
+
+    // 1. Node-level update: Membrane Lock, Thermal Friction, Forgiveness, Fission
+    for (const n of state.nodes) {
+      // Smooth spatial morphing
+      const lerpK = Math.min(1, dt * 4.5);
+      n.x += (n.tx - n.x) * lerpK;
+      n.y += (n.ty - n.y) * lerpK;
+      n.z += (n.tz - n.z) * lerpK;
+
+      const eRatio = n.energy / n.capacity;
+
+      // Ambient intake / Decomposer transmutation
+      if (n.role === 'COSMIC_SOURCE' || n.role === 'PRODUCER') {
+        const draw = Math.min(state.ambientMass, dt * 1.45 * n.efficiency);
+        state.ambientMass -= draw;
+        n.energy += draw;
+      } else if (n.role === 'DECOMPOSER' && state.residueMass > 1) {
+        const clean = Math.min(state.residueMass, dt * 2.2 * (0.6 + n.equanimity * 0.6));
+        state.residueMass -= clean;
+        state.ambientMass += clean * 0.85;
+        n.energy += clean * 0.15;
+      }
+
+      // Defensive Membrane Lock + Hysteresis (Lock < 35%, Unlock > 60% & Residue < 18%)
+      if (!n.isLocked && eRatio < 0.35) {
+        n.isLocked = true;
+        n.lockedAt = state.simTime;
+        n.visualState = 'STRAINED';
+        n.intent = 'PROTECT';
+        if (Math.random() < 0.08) appendLedger('MEMBRANE_LOCKED', n.id, `${n.label} locked membrane (E=${(eRatio*100).toFixed(1)}%)`);
+      } else if (n.isLocked && eRatio > 0.60 && residueRatio < 0.18) {
+        n.isLocked = false;
+        n.lockedAt = null;
+        n.visualState = 'RECOVERING';
+        n.intent = 'MAINTAIN';
+        if (Math.random() < 0.12) appendLedger('MEMBRANE_RELEASED', n.id, `${n.label} released membrane lock`);
+      }
+
+      // Thermal Friction vs. Equanimity (อภัยทาน)
+      if (n.isLocked || n.isOverheated) {
+        n.thermalFriction = Math.min(1.2, n.thermalFriction + dt * (n.isForgiving ? -0.18 : 0.09));
+      } else {
+        n.thermalFriction = Math.max(0.02, n.thermalFriction - dt * (0.06 + n.equanimity * 0.08));
+      }
+
+      if (!n.isOverheated && n.thermalFriction >= 0.80) {
+        n.isOverheated = true;
+        n.efficiency = Math.max(0.45, n.efficiency - 0.15);
+        if (Math.random() < 0.1) appendLedger('FRICTION_OVERHEAT', n.id, `${n.label} thermal friction overheat (${n.thermalFriction.toFixed(2)})`);
+      } else if (n.isOverheated && n.thermalFriction <= 0.36) {
+        n.isOverheated = false;
+        n.efficiency = Math.min(0.95, n.efficiency + 0.12);
+      }
+
+      // Overheated energy leak to Residue
+      if (n.thermalFriction > 0.35) {
+        const leak = Math.min(n.energy * 0.05, dt * n.thermalFriction * 0.85);
+        n.energy -= leak;
+        state.residueMass += leak;
+      }
+
+      // Forgiveness Mode (อภัยทาน) cools neighbors & transmutes residue
+      if (n.isForgiving) {
+        n.equanimity = Math.min(1.0, n.equanimity + dt * 0.12);
+        n.thermalFriction = Math.max(0.01, n.thermalFriction - dt * 0.25);
+        n.intent = 'FORGIVE';
+        n.visualState = 'FORGIVING';
+        if (state.residueMass > 0.5) {
+          const heal = Math.min(state.residueMass, dt * 1.15);
+          state.residueMass -= heal;
+          state.ambientMass += heal;
+        }
+        // Calm adjacent node in ring
+        const nb = state.nodes[(n.index + 1) % 168];
+        if (nb.thermalFriction > 0.2) {
+          nb.thermalFriction = Math.max(0.04, nb.thermalFriction - dt * 0.32);
+          nb.equanimity = Math.min(1, nb.equanimity + dt * 0.14);
+          if (nb.isOverheated && nb.thermalFriction < 0.38 && !nb.voluntaryReturned) {
+            nb.voluntaryReturned = true;
+            nb.isForgiving = true;
+            state.voluntaryReturnTotal++;
+            appendLedger('VOLUNTARY_RETURN', nb.id, `${nb.label} voluntarily returned via serenity wave from ${n.label}`);
+          }
+        }
+        if (n.equanimity > 0.96 && state.residueMass < 180 && Math.random() < dt * 0.08) {
+          n.isForgiving = false;
+          n.visualState = 'HIGH_AWARENESS';
+        }
+      } else {
+        n.equanimity = Math.max(0.25, Math.min(0.92, n.equanimity + dt * (n.thermalFriction < 0.25 ? 0.02 : -0.05)));
+        if (!n.isLocked) n.visualState = n.awareness > 0.82 ? 'HIGH_AWARENESS' : 'STABLE';
+      }
+
+      // Fission (anti-monopoly energy dispersion when > 86% or > 72% while hot)
+      if (eRatio > 0.86 || (eRatio > 0.72 && n.thermalFriction > 0.55)) {
+        const disperse = n.energy * 0.22;
+        n.energy -= disperse;
+        const target = state.nodes[(n.index + 7) % 168];
+        target.energy += disperse * 0.92;
+        state.ambientMass += disperse * 0.08;
+        state.fissionsTotal++;
+        if (Math.random() < 0.15) appendLedger('FISSION_DISPERSED', n.id, `${n.label} dispersed ${disperse.toFixed(1)} energy to ${target.label}`);
+      }
+
+      if (n.isLocked) lockedCount++;
+      if (n.isForgiving) forgivingCount++;
+      if (n.isOverheated) overheatCount++;
+      sumEq += n.equanimity;
+      sumFr += n.thermalFriction;
+    }
+
+    // 2. Value Edges Flow + Embargo + Conductance Plasticity
+    for (const e of state.edges) {
+      const src = state.nodes[e.from];
+      const dst = state.nodes[e.to];
+
+      if (src.isLocked) {
+        if (!e.embargoed) {
+          e.embargoed = true;
+          if (e.inFlight > 0) {
+            state.residueMass += e.inFlight;
+            state.dissipatedInFlightTotal += e.inFlight;
+            e.inFlight = 0;
+          }
+        }
+        // Ahosigam reconciliation if destination is forgiving
+        if (dst.isForgiving && Math.random() < dt * 0.4) {
+          e.embargoed = false;
+          src.energy += Math.min(state.ambientMass, 4.0);
+          state.ambientMass = Math.max(0, state.ambientMass - 4.0);
+          state.ahosigamTotal++;
+          appendLedger('AHOSIGAM_RECONCILED', `${src.id}->${dst.id}`, `Embargoed edge reconciled via Ahosigam`);
+        }
+        continue;
+      } else {
+        e.embargoed = false;
+      }
+
+      // Deliver inFlight
+      if (e.inFlight > 0) {
+        const deliver = Math.min(e.inFlight, dt * 6.0);
+        e.inFlight -= deliver;
+        dst.energy += deliver;
+      }
+
+      // Transfer gradient
+      if (src.energy > dst.energy + 3.0) {
+        const send = Math.min((src.energy - dst.energy) * 0.12 * dt * e.conductance, 2.5);
+        if (send > 0.01) {
+          src.energy -= send;
+          e.inFlight += send;
+          e.conductance = Math.min(2.40, e.conductance + dt * 0.04);
+        }
+      } else {
+        e.conductance = Math.max(0.35, e.conductance - dt * 0.02);
+      }
+
+      // Friction-accelerated anti-monopoly decay
+      if (e.conductance > 1.55 && (src.thermalFriction > 0.45 || dst.thermalFriction > 0.45)) {
+        e.conductance = Math.max(0.85, e.conductance - dt * 0.25);
+        state.monopolyDecaysTotal++;
+      }
+    }
+
+    // 3. Fusion Rescue Bridges (break Deadlocks)
+    if (lockedCount > 8 && state.fusionEdges.length < 24 && Math.random() < dt * 2.5) {
+      const helper = state.nodes.find(x => !x.isLocked && x.energy > 42 && x.thermalFriction < 0.35);
+      const needy  = state.nodes.find(x => x.isLocked);
+      if (helper && needy) {
+        state.fusionEdges.push({ from: helper.index, to: needy.index, flowRate: 4.5, inFlight: 0, createdAt: state.simTime });
+        state.fusionsFormedTotal++;
+        appendLedger('FUSION_RESONANCE', `${helper.id}->${needy.id}`, `Fusion bridge formed to rescue ${needy.label}`);
+      }
+    }
+    for (let i = state.fusionEdges.length - 1; i >= 0; i--) {
+      const f = state.fusionEdges[i];
+      const src = state.nodes[f.from], dst = state.nodes[f.to];
+      const give = Math.min(src.energy * 0.08, dt * 6.5);
+      src.energy -= give;
+      dst.energy += give;
+      if (!dst.isLocked || state.simTime - f.createdAt > 7.5) {
+        state.fusionEdges.splice(i, 1);
+        state.fusionsDissolvedTotal++;
+      }
+    }
+
+    // 4. Deadlock Detection (>= 35% locked for >= 5.0s)
+    const lockedRatio = lockedCount / 168;
+    if (lockedRatio >= 0.35) {
+      state.deadlockTimer += dt;
+      if (!state.deadlockActive && state.deadlockTimer >= 5.0) {
+        state.deadlockActive = true;
+        appendLedger('DEADLOCK_DETECTED', 'SYSTEM', `Deadlock detected: ${lockedCount}/168 nodes locked`);
+      }
+    } else {
+      if (state.deadlockActive) {
+        state.deadlockActive = false;
+        appendLedger('DEADLOCK_CLEARED', 'SYSTEM', 'System recovered from deadlock');
+      }
+      state.deadlockTimer = Math.max(0, state.deadlockTimer - dt * 1.5);
+    }
+
+    // 5. Phase Determination & Torque
+    const avgEq = sumEq / 168;
+    const avgFr = sumFr / 168;
+    state.torqueIntensity = Math.min(1.5, 0.2 + avgFr * 1.1 + (state.deadlockActive ? 0.5 : 0));
+
+    if (state.deadlockActive) state.cyclePhase = 'DEADLOCK';
+    else if (forgivingCount >= 18) state.cyclePhase = 'SERENITY';
+    else if (residueRatio > 0.16 || overheatCount > 16) state.cyclePhase = 'STRAINED';
+    else if (state.topoMode === 'COLLECTIVE' || state.fusionEdges.length > 6) state.cyclePhase = 'COLLECTIVE';
+    else state.cyclePhase = 'FLOW';
+
+    enforceConservation();
+    updateAudioModulation(avgFr, avgEq);
+  }
+
+  // ---------------- INTERACTIVE 3D RENDERER (ZERO-DEPENDENCY CANVAS) ----------------
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+  const cam = { yaw: 0.45, pitch: 0.38, dist: 640, autoSpin: true, dragging: false, lx: 0, ly: 0 };
+  let projectedNodes = [];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function project3D(x, y, z) {
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const y2 = y * cp - z1 * sp;
+    const z2 = y * sp + z1 * cp + cam.dist;
+    const fov = Math.min(W, H) * 0.92;
+    const scale = fov / Math.max(90, z2);
+    return { sx: W * 0.5 + x1 * scale, sy: H * 0.5 - y2 * scale, scale, depth: z2 };
+  }
+
+  function render3D(dt) {
+    ctx.clearRect(0, 0, W, H);
+    if (cam.autoSpin && !cam.dragging) cam.yaw += dt * 0.14;
+
+    // 1. Phase Space Base Disk (Y = -206)
+    ctx.save();
+    for (let ring = 1; ring <= 4; ring++) {
+      const r = ring * 82;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const p = project3D(Math.cos(a) * r, -206, Math.sin(a) * r);
+        if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.strokeStyle = `rgba(145, 215, 235, ${0.14 - ring * 0.02})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Core Spine & Root Diamond (shown softly in Tree mode, bold in Strata modes)
+    const spineAlpha = state.topoMode === 'TREE' ? 0.25 : 0.72;
+    const pBot = project3D(0, -206, 0), pTop = project3D(0, 195, 0);
+    const gradSpine = ctx.createLinearGradient(pBot.sx, pBot.sy, pTop.sx, pTop.sy);
+    gradSpine.addColorStop(0, `rgba(255, 214, 90, ${spineAlpha})`);
+    gradSpine.addColorStop(0.5, `rgba(56, 226, 210, ${spineAlpha})`);
+    gradSpine.addColorStop(1, `rgba(203, 182, 255, ${spineAlpha})`);
+    ctx.beginPath(); ctx.moveTo(pBot.sx, pBot.sy); ctx.lineTo(pTop.sx, pTop.sy);
+    ctx.strokeStyle = gradSpine; ctx.lineWidth = state.topoMode === 'TREE' ? 3 : 2.2; ctx.stroke();
+
+    // Top Apex Diamond
+    ctx.beginPath();
+    ctx.arc(pTop.sx, pTop.sy, 6 * pTop.scale, 0, Math.PI * 2);
+    ctx.fillStyle = '#9ef7c8'; ctx.fill();
+
+    // 3. Tilted Golden Precession Ring (28.5 deg)
+    const tilt = 28.5 * Math.PI / 180;
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      const rx = Math.cos(a) * 145, rz = Math.sin(a) * 145;
+      const ty = rx * Math.sin(tilt);
+      const tx = rx * Math.cos(tilt);
+      const pa = state.precessionAngle;
+      const fx = tx * Math.cos(pa) - rz * Math.sin(pa);
+      const fz = tx * Math.sin(pa) + rz * Math.cos(pa);
+      const p = project3D(fx, ty, fz);
+      if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.strokeStyle = 'rgba(255, 214, 90, 0.62)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Project all 168 nodes
+    projectedNodes = state.nodes.map(n => ({ node: n, ...project3D(n.x, n.y, n.z) }));
+
+    // 4. Value Edges (Curved Bezier luminous filaments in TREE mode, straight in others)
+    ctx.lineCap = 'round';
+    for (const e of state.edges) {
+      const a = projectedNodes[e.from], b = projectedNodes[e.to];
+      if (state.activeLayer !== 'ALL' && a.node.layerCode !== state.activeLayer && b.node.layerCode !== state.activeLayer) continue;
+
+      ctx.beginPath();
+      if (state.topoMode === 'TREE') {
+        const mx = (a.sx + b.sx) * 0.5;
+        const my = (a.sy + b.sy) * 0.5 - 14;
+        ctx.moveTo(a.sx, a.sy);
+        ctx.quadraticCurveTo(mx, my, b.sx, b.sy);
+      } else {
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+      }
+
+      if (e.embargoed) {
+        ctx.strokeStyle = 'rgba(255, 71, 105, 0.35)';
+        ctx.lineWidth = 1;
+      } else {
+        const alpha = state.topoMode === 'TREE' ? 0.36 : 0.16;
+        ctx.strokeStyle = a.node.isForgiving ? `rgba(158, 247, 200, ${alpha + 0.18})` : `${a.node.color}55`;
+        ctx.lineWidth = Math.max(0.5, e.conductance * 0.9);
+      }
+      ctx.stroke();
+    }
+
+    // 5. Fusion Rescue Bridges (Glowing violet-cyan arcs)
+    for (const f of state.fusionEdges) {
+      const a = projectedNodes[f.from], b = projectedNodes[f.to];
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.quadraticCurveTo((a.sx + b.sx) * 0.5, (a.sy + b.sy) * 0.5 - 30, b.sx, b.sy);
+      ctx.strokeStyle = 'rgba(203, 182, 255, 0.85)';
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+    }
+
+    // 6. Depth-Sorted Nodes
+    const sorted = [...projectedNodes].sort((u, v) => v.depth - u.depth);
+    for (const item of sorted) {
+      const n = item.node;
+      const dimmed = state.activeLayer !== 'ALL' && n.layerCode !== state.activeLayer;
+      const r = Math.max(2.2, (n.isCore ? 5.6 : 3.6) * item.scale * (0.75 + (n.energy / n.capacity) * 0.45));
+
+      ctx.globalAlpha = dimmed ? 0.14 : 0.95;
+
+      // Aura rings for special physics states
+      if (!dimmed && (n.isForgiving || n.isLocked || n.isOverheated || n.id === state.selectedNodeId)) {
+        ctx.beginPath();
+        ctx.arc(item.sx, item.sy, r * 2.1, 0, Math.PI * 2);
+        ctx.strokeStyle = n.isLocked ? '#ff4769' : n.isForgiving ? '#9ef7c8' : n.isOverheated ? '#ff922b' : '#fff1e6';
+        ctx.lineWidth = n.id === state.selectedNodeId ? 2.2 : 1.2;
+        ctx.stroke();
+      }
+
+      // Node core glow
+      ctx.beginPath();
+      ctx.arc(item.sx, item.sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = n.isLocked ? '#ff4769' : n.isForgiving ? '#9ef7c8' : n.isOverheated ? '#ff922b' : n.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Pointer Orbit & Node Pick
+  canvas.addEventListener('pointerdown', (e) => {
+    cam.dragging = true; cam.lx = e.clientX; cam.ly = e.clientY; cam.autoSpin = false;
+    // Check node click
+    let best = null, bestD = 18;
+    for (const item of projectedNodes) {
+      const d = Math.hypot(item.sx - e.clientX, item.sy - e.clientY);
+      if (d < bestD) { bestD = d; best = item.node; }
+    }
+    if (best) {
+      state.selectedNodeId = best.id;
+      document.getElementById('nodeInspector').textContent =
+        `${best.label} | ${best.role} | E:${best.energy.toFixed(1)} | Eq:${(best.equanimity*100).toFixed(0)}% | Fr:${best.thermalFriction.toFixed(2)} | ${best.isLocked ? 'LOCKED' : best.isForgiving ? 'FORGIVE' : best.visualState}`;
+    }
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!cam.dragging) return;
+    cam.yaw += (e.clientX - cam.lx) * 0.006;
+    cam.pitch = Math.max(-1.2, Math.min(1.2, cam.pitch + (e.clientY - cam.ly) * 0.006));
+    cam.lx = e.clientX; cam.ly = e.clientY;
+  });
+  window.addEventListener('pointerup', () => { cam.dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    cam.dist = Math.max(260, Math.min(1150, cam.dist + e.deltaY * 0.45));
+  }, { passive: true });
+
+  // ---------------- UI UPDATES ----------------
+  function renderLayerMatrix() {
+    const grid = document.getElementById('layerGrid');
+    grid.innerHTML = `<button class="qhcu-layer-pill is-active" data-layer="ALL">ALL</button>` +
+      LAYERS.map(l => `<button class="qhcu-layer-pill" data-layer="${l.code}" style="border-bottom:2px solid ${l.color};">${l.code}</button>`).join('');
+    grid.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeLayer = btn.dataset.layer;
+        document.getElementById('activeLayerLabel').textContent = state.activeLayer;
+        grid.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  }
+
+  function renderLedgerUI() {
+    document.getElementById('ledgerCount').textContent = `${state.ledger.length} ENTRIES`;
+    document.getElementById('headHashView').textContent = `HEAD: ${state.ledgerHeadHash.slice(0, 26)}…`;
+    const list = document.getElementById('ledgerList');
+    const recent = state.ledger.slice(-24).reverse();
+    list.innerHTML = recent.map(e => {
+      let cls = '';
+      if (e.event_type.includes('MEMBRANE') || e.event_type.includes('DEADLOCK')) cls = 'qhcu-badge--membrane';
+      else if (e.event_type.includes('OVERHEAT') || e.event_type.includes('STRESS')) cls = 'qhcu-badge--overheat';
+      else if (e.event_type.includes('FORGIVE') || e.event_type.includes('AHOSIGAM') || e.event_type.includes('RETURN')) cls = 'qhcu-badge--forgive';
+      else if (e.event_type.includes('FISSION')) cls = 'qhcu-badge--fission';
+      else if (e.event_type.includes('FUSION')) cls = 'qhcu-badge--fusion';
+      else if (e.event_type.includes('AUDIT') || e.event_type.includes('LESSON')) cls = 'qhcu-badge--audit';
+      return `<div class="qhcu-ledger__row">
+        <div style="display:flex;justify-content:space-between;margin-bottom:2px;">
+          <span class="qhcu-badge ${cls}">#${e.ledger_id} ${e.event_type}</span>
+          <span class="qhcu-eq mono">t=${e.sim_time_sec}s</span>
+        </div>
+        <div style="color:var(--text-2);">${e.summary}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function updateTelemetryUI(fps) {
+    document.getElementById('topSimTime').textContent = `t = ${state.simTime.toFixed(1)}s`;
+    document.getElementById('fpsView').textContent = `${Math.round(fps)} FPS`;
+
+    const pill = document.getElementById('topPhasePill');
+    pill.textContent = state.cyclePhase;
+    pill.className = 'qhcu-pill' + (
+      state.cyclePhase === 'DEADLOCK' ? ' qhcu-pill--deadlock' :
+      state.cyclePhase === 'SERENITY' ? ' qhcu-pill--serenity' :
+      state.cyclePhase === 'STRAINED' ? ' qhcu-pill--strained' :
+      state.cyclePhase === 'COLLECTIVE' ? ' qhcu-pill--collective' : ''
+    );
+    document.body.className = state.cyclePhase === 'DEADLOCK' ? 'phase-deadlock' :
+                              state.cyclePhase === 'SERENITY' ? 'phase-serenity' :
+                              state.cyclePhase === 'COLLECTIVE' ? 'phase-collective' : '';
+
+    document.getElementById('valAmbient').textContent = state.ambientMass.toFixed(1);
+    document.getElementById('valNodes').textContent = state.nodesEnergy.toFixed(1);
+    document.getElementById('valInFlight').textContent = state.inFlightEnergy.toFixed(1);
+    document.getElementById('valResidue').textContent = state.residueMass.toFixed(1);
+    document.getElementById('massDeltaView').textContent = `Δ ${state.conservationDelta.toFixed(4)}`;
+
+    document.getElementById('barAmbient').style.width = `${(state.ambientMass / TOTAL_MASS) * 100}%`;
+    document.getElementById('barNodes').style.width   = `${((state.nodesEnergy + state.inFlightEnergy) / TOTAL_MASS) * 100}%`;
+    document.getElementById('barResidue').style.width = `${(state.residueMass / TOTAL_MASS) * 100}%`;
+
+    let locked = 0, forg = 0, hot = 0, eqSum = 0, frSum = 0;
+    for (const n of state.nodes) {
+      if (n.isLocked) locked++;
+      if (n.isForgiving) forg++;
+      if (n.isOverheated) hot++;
+      eqSum += n.equanimity; frSum += n.thermalFriction;
+    }
+    const avgEq = eqSum / 168, avgFr = frSum / 168;
+    document.getElementById('pctEq').textContent = `${(avgEq * 100).toFixed(0)}%`;
+    document.getElementById('pctFr').textContent = `${(avgFr * 100).toFixed(0)}%`;
+    document.getElementById('meterEq').style.width = `${Math.min(100, avgEq * 100)}%`;
+    document.getElementById('meterFr').style.width = `${Math.min(100, avgFr * 100)}%`;
+    document.getElementById('valForgiving').textContent = forg;
+    document.getElementById('valOverheat').textContent = hot;
+    document.getElementById('valVolReturn').textContent = state.voluntaryReturnTotal;
+    document.getElementById('valAhosigam').textContent = `อโหสิ: ${state.ahosigamTotal}`;
+
+    document.getElementById('valLocked').textContent = `${locked} / 168`;
+    document.getElementById('valFissions').textContent = state.fissionsTotal;
+    document.getElementById('valFusions').textContent = `${state.fusionEdges.length} / 24`;
+    const cardM = document.getElementById('cardMembrane');
+    cardM.classList.toggle('is-deadlock', state.deadlockActive);
+    document.getElementById('deadlockStatus').textContent = state.deadlockActive ? 'DEADLOCK!' : locked > 25 ? 'STRESSED' : 'SAFE';
+  }
+
+  // ---------------- H0 SOVEREIGN ACTIONS ----------------
+  document.getElementById('btnStress').addEventListener('click', () => {
+    let drained = 0;
+    for (let i = 0; i < 65; i++) {
+      const n = state.nodes[(i * 3) % 168];
+      const cut = n.energy * 0.55;
+      n.energy -= cut;
+      drained += cut;
+      n.thermalFriction = Math.min(1.15, n.thermalFriction + 0.65);
+      n.isForgiving = false;
+    }
+    state.residueMass += drained;
+    enforceConservation();
+    appendLedger('R2_STRESS_SURGE', 'SYSTEM', `R2 Stress Surge drained ${drained.toFixed(1)} energy into Residue`);
+    showToast('⚡ R2 Stress Surge Injected');
+  });
+
+  document.getElementById('btnForgive').addEventListener('click', () => {
+    let count = 0;
+    for (const n of state.nodes) {
+      if (n.spiritualDisposition > 0.52 || Math.random() < 0.25) {
+        n.isForgiving = true;
+        n.equanimity = Math.min(1, n.equanimity + 0.25);
+        count++;
+      }
+    }
+    appendLedger('FORGIVENESS_EMITTED', 'SYSTEM', `Serenity Wave emitted across ${count} nodes (อภัยทาน / อโหสิกรรม)`);
+    showToast(`🌿 Radiated Forgiveness (${count} nodes)`);
+  });
+
+  document.getElementById('btnResonance').addEventListener('click', () => {
+    for (let i = 0; i < 8 && state.fusionEdges.length < 24; i++) {
+      const a = state.nodes[(i * 19) % 168];
+      const b = state.nodes.find(x => x.isLocked) || state.nodes[(i * 19 + 41) % 168];
+      if (a && b && a !== b) {
+        state.fusionEdges.push({ from: a.index, to: b.index, flowRate: 5.0, inFlight: 0, createdAt: state.simTime });
+        state.fusionsFormedTotal++;
+      }
+    }
+    appendLedger('RESONANCE_WAVE', 'SYSTEM', 'Fission-Fusion Resonance Pulse activated');
+    showToast('⚛ Fission–Fusion Resonance Pulse');
+  });
+
+  document.getElementById('btnAwaken').addEventListener('click', () => {
+    for (const n of state.nodes) {
+      n.awareness = Math.min(1, n.awareness + 0.18);
+      n.coherence = Math.min(1, n.coherence + 0.12);
+    }
+    appendLedger('FORCE_AWAKEN', 'SYSTEM', 'H0 Sovereign Force Awaken elevated global awareness');
+    showToast('✦ Force Awaken Applied');
+  });
+
+  document.getElementById('btnH0Pulse').addEventListener('click', () => {
+    const share = Math.min(state.ambientMass * 0.25, 420);
+    state.ambientMass -= share;
+    const per = share / 168;
+    for (const n of state.nodes) n.energy += per;
+    enforceConservation();
+    appendLedger('H0_PULSE', 'SYSTEM', `H0 Pulse redistributed ${share.toFixed(1)} ambient mass evenly`);
+    showToast('◉ H0 Pulse Redistributed');
+  });
+
+  document.getElementById('btnLesson').addEventListener('click', () => {
+    const summary = `Lesson @t=${state.simTime.toFixed(1)}s: Equanimity reduces thermal friction without breaking M=10,000.0`;
+    state.lessons.push({ summary });
+    appendLedger('INJECT_LESSON', 'MEMORY', summary);
+    showToast('❖ Lesson Injected to Memory');
+  });
+
+  // ---------------- FULL-STACK VERIFY & EXPORTS (JSON SCHEMA v4 + POSTGRESQL SQL) ----------------
+  document.getElementById('btnVerifyChain').addEventListener('click', async () => {
+    let valid = true, expectedPrev = GENESIS_ANCHOR;
+    for (const e of state.ledger) {
+      if (e.prev_hash !== expectedPrev) { valid = false; break; }
+      const canonical = JSON.stringify({
+        ledgerId: e.ledger_id, eventType: e.event_type, targetId: e.target_id,
+        simTime: e.sim_time_sec, isoTime: e.iso_time, summary: e.summary, prevHash: e.prev_hash
+      });
+      const check = await sha256Hex(canonical);
+      if (check !== e.entry_hash) { valid = false; break; }
+      expectedPrev = e.entry_hash;
+    }
+    showToast(valid ? `✓ SHA-256 Chain Verified (${state.ledger.length} entries intact)` : '✕ Chain Integrity Mismatch!');
+  });
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('btnExportJSON').addEventListener('click', () => {
+    const snapshot = {
+      schema_version: SCHEMA_VERSION,
+      execution_id: 'EX-2041-SOVEREIGN',
+      reality_domain: 'R2',
+      genesis_anchor: GENESIS_ANCHOR,
+      ledger_head_hash: state.ledgerHeadHash,
+      exported_at: new Date().toISOString(),
+      topology_spec: {
+        layers_count: 7, units_count: 14, nodes_count: 168,
+        layers: LAYERS.map(l => ({ code: l.code, key: l.key, name: l.name, y_axis: l.y, radius: l.r, description: l.name })),
+        units: UNITS
+      },
+      conservation_state: {
+        sim_time_sec: +state.simTime.toFixed(3),
+        total_mass: TOTAL_MASS,
+        ambient_mass: +state.ambientMass.toFixed(4),
+        nodes_energy: +state.nodesEnergy.toFixed(4),
+        in_flight_energy: +state.inFlightEnergy.toFixed(4),
+        residue_mass: +state.residueMass.toFixed(4),
+        conservation_delta: +state.conservationDelta.toFixed(6),
+        cycle_phase: state.cyclePhase,
+        c_limit_status: { ceiling: TOTAL_MASS, status_text: 'CONSERVED', active_throttled_count: 0, throttle_events_total: state.throttleEventsTotal, global_violations: 0 }
+      },
+      dual_node_dialectic_audit: state.lastAudit || undefined,
+      h0_evidence_ledger: state.ledger,
+      cognitive_memory: { total_experiences: state.lessons.length, lessons: state.lessons, collective_wisdom: state.collectiveWisdom }
+    };
+    downloadFile(`qhcu-snapshot-t${Math.floor(state.simTime)}.json`, JSON.stringify(snapshot, null, 2), 'application/json');
+    showToast('{ } Exported Schema-Compliant JSON');
+  });
+
+  document.getElementById('btnExportSQL').addEventListener('click', () => {
+    const esc = s => String(s).replace(/'/g, "''");
+    let sql = `-- QHCU / Black Phoenix Append-Only PostgreSQL Export\n-- Generated: ${new Date().toISOString()}\n\n`;
+    sql += `CREATE TABLE IF NOT EXISTS qhcu_evidence_ledger (\n` +
+           `  ledger_id BIGSERIAL PRIMARY KEY,\n` +
+           `  event_type TEXT NOT NULL,\n` +
+           `  target_id TEXT NOT NULL,\n` +
+           `  sim_time_sec NUMERIC(12,3) NOT NULL,\n` +
+           `  iso_time TIMESTAMPTZ NOT NULL,\n` +
+           `  summary TEXT NOT NULL,\n` +
+           `  payload JSONB NOT NULL DEFAULT '{}'::jsonb,\n` +
+           `  prev_hash TEXT NOT NULL,\n` +
+           `  entry_hash TEXT NOT NULL UNIQUE\n);\n\n`;
+    for (const e of state.ledger) {
+      sql += `INSERT INTO qhcu_evidence_ledger (event_type, target_id, sim_time_sec, iso_time, summary, payload, prev_hash, entry_hash) VALUES ` +
+             `('${esc(e.event_type)}','${esc(e.target_id)}',${e.sim_time_sec},'${esc(e.iso_time)}','${esc(e.summary)}','${esc(JSON.stringify(e.payload))}'::jsonb,'${esc(e.prev_hash)}','${esc(e.entry_hash)}') ON CONFLICT (entry_hash) DO NOTHING;\n`;
+    }
+    downloadFile(`qhcu_append_only_seed_t${Math.floor(state.simTime)}.sql`, sql, 'text/sql');
+    showToast('⛁ Exported PostgreSQL Append-Only SQL');
+  });
+
+  // ---------------- DUAL-NODE DIALECTIC AUDIT (SOCRATES x THE BUDDHA) ----------------
+  const modal = document.getElementById('dialecticModal');
+  const inp = document.getElementById('dialecticInput');
+  const out = document.getElementById('dialecticOutput');
+
+  document.getElementById('btnOpenDialectic').addEventListener('click', () => modal.classList.add('is-open'));
+  document.getElementById('btnCloseDialectic').addEventListener('click', () => modal.classList.remove('is-open'));
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      if (p === 'energy') inp.value = 'กติกาพลังงาน "ซื้อสี่ คืนสอง" ที่อ้างว่าถูกต้องตามกระบวนการและรักษาเสถียรภาพโครงข่าย แต่คนไร้หลังคาต้องร่วมแบกรับต้นทุนส่วนกลาง';
+      else if (p === 'ai') inp.value = 'นโยบายองค์กรใช้ AI คัดกรองและประเมินผลงานโดยอ้างว่าเป็นกลางตามสูตรคำนวณ แต่ผลลัพธ์กดทับคนชายขอบและสร้างความหวาดระแวง';
+      else inp.value = `Live 168-Node State Audit (Phase: ${state.cyclePhase}, Residue: ${state.residueMass.toFixed(1)}, Locked: ${state.nodes.filter(n=>n.isLocked).length}/168)`;
+    });
+  });
+
+  document.getElementById('btnRunDialectic').addEventListener('click', () => {
+    const topic = inp.value.trim() || 'การตรวจสอบสมดุลกติกาและแรงเสียดทานของระบบปิด';
+    const audit = {
+      socrates_structural_audit: {
+        deconstructed_framing: `ถอดป้ายภาษาจาก "${topic}" — แยกท่าทีผู้คุมกฎที่อ้าง "ความถูกต้องตามกระบวนการ" ออกจากเสียงต่อต้านที่อาจแฝงผลประโยชน์ซ่อนเร้น`,
+        hidden_cost_and_monopoly_trace: `ตรวจสอบพบความเสี่ยงการผลักกากต้นทุน (Residue) ไปยังกลุ่มชายขอบที่ไร้พลังต่อรอง หากปล่อยให้กติกาคงโครงสร้างเดิมจะเกิดการผูกขาดและสะสมแรงต้านจนระบบติด Deadlock`,
+        agora_stress_test_questions: [
+          'เมื่อกติกานี้สัมฤทธิ์ผล ผู้ได้ประโยชน์สูงสุดคือผู้ที่เปราะบางที่สุด หรือผู้ที่มีทรัพยากรพร้อมสรรพอยู่แล้ว?',
+          'หากผู้ร่างกติกาต้องลงมาใช้ชีวิตใต้กติกานี้ในฐานะคนธรรมดาที่ไร้สิทธิพิเศษ จะยังยินดีอยู่ใต้กติกานี้หรือไม่?',
+          'หากต้องเสียสละความได้เปรียบเดิมเพื่อความเสมอภาคของผู้อื่น ผู้เรียกร้องยังยืนยันผลักดันข้อเสนอนี้หรือไม่?'
+        ]
+      },
+      buddha_equanimity_governance: {
+        questioner_state_diagnosis: 'ตรวจพบแรงเสียดทานความร้อน (Thermal Friction) จากความหวงแหนอำนาจและความโกรธแค้นที่พร้อมจะกวนน้ำแห่งเหตุผลให้ขุ่นมัว',
+        conventional_bed_vs_fever: 'การปรับกติกาให้เป็นธรรมคือการเปลี่ยนเป็น "เตียงทองคำ" เพื่อลดการเบียดเบียนทางกายตามหลักสังคหวัตถุธรรม แต่ตราบใดที่ "พิษไข้" แห่งความโลภและความยึดมั่นยังไม่ถูกถอนออก จิตย่อมทุรนทุรายอยู่ดี',
+        middle_way_non_retaliation: 'วางอุเบกขาที่ประกอบด้วยปัญญา ไม่กำถ่านไฟร้อน (ความอาฆาต) และไม่นิ่งดูดายต่อเรือที่กำลังรั่ว (ความเพิกเฉย) ใช้การสื่อสารดุจการรดน้ำต้นไม้ตามจังหวะเพื่อไม่ประทุษร้ายใจตนเองและผู้อื่น'
+      },
+      calibrated_synthesis: {
+        actionable_equilibrium_guidance: 'เปิดเผยส่วนได้เสียตามจริง ปรับสัดส่วนกติกาให้ผู้เปราะบางมีเสียงร่วมออกแบบ และคลายแรงต้านด้วยความสงบเย็นเพื่อคืนสมดุลให้ทั้งระบบอยู่รอดร่วมกัน (Systemic Co-Viability)',
+        non_idolatry_verification_principle: 'อย่านำข้อสรุปนี้ไปแขวนบนหิ้งบูชาเป็นกรงขังทางความคิด แต่จงส่งต่อ "วิธีมองและวิธีตรวจสอบ" ดุจการจุดไฟต่อกันจากเทียนเล่มหนึ่งสู่อีกเล่มหนึ่ง'
+      }
+    };
+    state.lastAudit = audit;
+    out.innerHTML = `
+      <div class="audit-box audit-socrates">
+        <h4>1. Socrates · Structural &amp; Dialectic Audit</h4>
+        <p><b>Framing:</b> ${audit.socrates_structural_audit.deconstructed_framing}</p>
+        <p><b>Hidden Cost:</b> ${audit.socrates_structural_audit.hidden_cost_and_monopoly_trace}</p>
+        <ul style="margin-left:16px;margin-top:4px;">${audit.socrates_structural_audit.agora_stress_test_questions.map(q=>`<li>${q}</li>`).join('')}</ul>
+      </div>
+      <div class="audit-box audit-buddha">
+        <h4>2. The Buddha · Equanimity &amp; Causal Governance</h4>
+        <p><b>State Diagnosis:</b> ${audit.buddha_equanimity_governance.questioner_state_diagnosis}</p>
+        <p><b>Bed vs. Fever:</b> ${audit.buddha_equanimity_governance.conventional_bed_vs_fever}</p>
+        <p><b>Middle Way:</b> ${audit.buddha_equanimity_governance.middle_way_non_retaliation}</p>
+      </div>
+      <div class="audit-box audit-synth">
+        <h4>3. Calibrated Equilibrium Synthesis (Closed-Loop)</h4>
+        <p><b>Actionable Guidance:</b> ${audit.calibrated_synthesis.actionable_equilibrium_guidance}</p>
+        <p><b>Non-Idolatry Principle:</b> ${audit.calibrated_synthesis.non_idolatry_verification_principle}</p>
+      </div>`;
+    appendLedger('INJECT_LESSON', 'DUAL_NODE_AUDIT', `Socrates × Buddha Audit completed: ${topic.slice(0, 60)}`, { topic });
+    showToast('⚖ Dual-Node Audit Logged to SHA-256 Ledger');
+  });
+
+  // ---------------- PROCEDURAL WEB AUDIO SYNTH ----------------
+  let audioCtx = null, osc1 = null, osc2 = null, gainNode = null, audioOn = false;
+  function toggleAudio() {
+    const btn = document.getElementById('btnAudio');
+    if (!audioOn) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      osc1 = audioCtx.createOscillator(); osc2 = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+      osc1.type = 'sine'; osc2.type = 'triangle';
+      osc1.frequency.value = 110; osc2.frequency.value = 165;
+      gainNode.gain.value = 0.04;
+      osc1.connect(gainNode); osc2.connect(gainNode); gainNode.connect(audioCtx.destination);
+      osc1.start(); osc2.start();
+      audioOn = true; btn.textContent = '♪ Audio On'; btn.classList.add('is-active');
+      appendLedger('AUDIO_SYNTH_START', 'AUDIO', 'Harmonic ambient synthesizer started');
+    } else {
+      if (osc1) osc1.stop(); if (osc2) osc2.stop(); if (audioCtx) audioCtx.close();
+      audioOn = false; btn.textContent = '♪ Audio Off'; btn.classList.remove('is-active');
+      appendLedger('AUDIO_SYNTH_STOP', 'AUDIO', 'Harmonic ambient synthesizer stopped');
+    }
+  }
+  function updateAudioModulation(avgFr, avgEq) {
+    if (!audioOn || !osc1 || !osc2) return;
+    osc1.frequency.setTargetAtTime(108 + avgEq * 24, audioCtx.currentTime, 0.2);
+    osc2.frequency.setTargetAtTime(162 + avgFr * 95, audioCtx.currentTime, 0.2);
+  }
+  document.getElementById('btnAudio').addEventListener('click', toggleAudio);
+
+  // ---------------- DOCK CONTROLS & TOAST ----------------
+  document.querySelectorAll('[data-topo]').forEach(btn => {
+    btn.addEventListener('click', () => setTopologyMode(btn.dataset.topo));
+  });
+  document.getElementById('btnPlayPause').addEventListener('click', (e) => {
+    state.running = !state.running;
+    e.target.textContent = state.running ? '⏸ Pause' : '▶ Play';
+    e.target.classList.toggle('is-active', state.running);
+  });
+  document.getElementById('btnToggleLeft').addEventListener('click', () => {
+    document.getElementById('panelLeft').classList.toggle('is-collapsed');
+  });
+  document.getElementById('btnToggleRight').addEventListener('click', () => {
+    document.getElementById('panelRight').classList.toggle('is-collapsed');
+  });
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('is-show'), 2600);
+  }
+
+  // ---------------- MAIN LOOP ----------------
+  initIndexedDB();
+  initSimulation();
+  renderLayerMatrix();
+
+  let lastTs = performance.now(), uiAccum = 0, fpsSmooth = 60;
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (dt > 0) fpsSmooth = fpsSmooth * 0.9 + (1 / dt) * 0.1;
+    if (state.running) stepPhysics(dt);
+    render3D(dt);
+    uiAccum += dt;
+    if (uiAccum >= 0.12) { updateTelemetryUI(fpsSmooth); uiAccum = 0; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "@qhcu/schema",
+  "version": "5.0.0",
+  "private": true,
+  "description": "QHCU Sovereign Cognitive & SUPER-META7 Unified JSON Schema (v4.0.0 & v5.0.0)"
+}

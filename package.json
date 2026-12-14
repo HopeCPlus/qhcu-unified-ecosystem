@@ -1,0 +1,31 @@
+{
+  "name": "qhcu-unified-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QHCU / Black Phoenix v4.2-HORIZON x SUPER-META7 x META Orchestration Hub Unified Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "npm --workspace=@qhcu/governance-core run build && npm --workspace=@qhcu/api-gateway run dev",
+    "build": "npm --workspace=@qhcu/governance-core run build && npm --workspace=@qhcu/api-gateway run build",
+    "lint": "npm --workspace=@qhcu/governance-core run lint && npm --workspace=@qhcu/api-gateway run lint",
+    "start": "npm --workspace=@qhcu/api-gateway run start",
+    "dev:api": "npm --workspace=@qhcu/api-gateway run dev",
+    "dev:web": "npm --workspace=@qhcu/horizon-web run dev",
+    "build:api": "npm --workspace=@qhcu/api-gateway run build",
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down",
+    "db:logs": "docker compose -f infra/docker-compose.yml logs -f postgres",
+    "verify:chain": "node scripts/verify-hash-chain.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

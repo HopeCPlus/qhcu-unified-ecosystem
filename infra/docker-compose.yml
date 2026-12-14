@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qhcu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-qhcu_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qhcu_local_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-qhcu_ecosystem}
+      TZ: Asia/Bangkok
+    volumes:
+      - ./postgres/pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-qhcu_admin} -d ${POSTGRES_DB:-qhcu_ecosystem}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
